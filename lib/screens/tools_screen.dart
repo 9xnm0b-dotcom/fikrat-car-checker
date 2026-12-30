@@ -1,3 +1,4 @@
+import '../models/dtc_code.dart';
 import 'o2_fuel_pages.dart';
 import '../services/report_service.dart';
 import 'dart:async';
@@ -184,7 +185,7 @@ class _ToolsScreenState extends State<ToolsScreen> {
             trailing: ElevatedButton(
               onPressed: () async {
                 final vin = _obd.isConnected ? await _obd.readVin() : "غير متصل";
-                final codes = _obd.isConnected ? await _obd.readEngineDtcs() : [];
+                final List<DtcCode> codes = _obd.isConnected ? await _obd.readEngineDtcs() : <DtcCode>[];
                 await ReportService.exportPdfReport(
                   vin: vin,
                   codes: codes,
