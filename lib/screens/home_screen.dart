@@ -183,6 +183,18 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  Color _severityColor(String sev) {
+    if (sev.contains("عالية")) return Colors.redAccent;
+    if (sev.contains("متوسطة")) return Colors.amberAccent;
+    return Colors.greenAccent;
+  }
+
+  String _driveAdvice(String sev) {
+    if (sev.contains("عالية")) return "أوقف السيارة أو افحصها فوراً";
+    if (sev.contains("متوسطة")) return "قُد بحذر وراجع الورشة قريباً";
+    return "يمكنك متابعة القيادة طبيعياً";
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -273,9 +285,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       itemCount: _codes.length,
                       itemBuilder: (ctx, i) {
                         final c = _codes[i];
+                        final col = _severityColor(c.severity);
                         return Card(
                           margin: const EdgeInsets.only(bottom: 10),
+                          shape: RoundedRectangleBorder(
+                            side: BorderSide(color: col, width: 1.5),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                           child: ListTile(
+                            leading: Icon(Icons.circle, color: col),
                             title: Text(
                               '${c.code} — ${c.title}',
                               style: const TextStyle(fontWeight: FontWeight.bold),
@@ -284,7 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               padding: const EdgeInsets.only(top: 6),
                               child: Text(
                                 _simpleMode
-                                    ? 'الخلاصة: ${c.simple}\nالخطورة: ${c.severity}'
+                                    ? 'الحكم: ${_driveAdvice(c.severity)}\nالخلاصة: ${c.simple}'
                                     : 'الخطورة: ${c.severity}\nالأسباب المحتملة: ${c.causes}',
                               ),
                             ),

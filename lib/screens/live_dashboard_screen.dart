@@ -25,7 +25,7 @@ class _LiveDashboardScreenState extends State<LiveDashboardScreen> {
     }
     if (!_obd.isConnected) return;
     setState(() => _running = true);
-    _timer = Timer.periodic(const Duration(milliseconds: 900), (_) async {
+    _timer = Timer.periodic(const Duration(milliseconds: 800), (_) async {
       final r = await _obd.readRpm();
       final s = await _obd.readSpeed();
       final t = await _obd.readCoolantTemp();
@@ -48,14 +48,32 @@ class _LiveDashboardScreenState extends State<LiveDashboardScreen> {
   }
 
   Widget _gauge(String label, String value, Color color) {
-    return Card(
+    return Container(
+      decoration: BoxDecoration(
+        color: _hudMode ? Colors.black : const Color(0xFF1E293B),
+        borderRadius: BorderRadius.circular(16),
+        border: _hudMode ? Border.all(color: color.withOpacity(0.4)) : null,
+      ),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(value, style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: color)),
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: _hudMode ? 44 : 34,
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+            ),
             const SizedBox(height: 6),
-            Text(label, style: const TextStyle(fontSize: 15)),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 15,
+                color: _hudMode ? color.withOpacity(0.85) : Colors.white70,
+              ),
+            ),
           ],
         ),
       ),
@@ -72,18 +90,21 @@ class _LiveDashboardScreenState extends State<LiveDashboardScreen> {
       children: [
         _gauge('دورات المحرك (RPM)', '$_rpm', Colors.cyanAccent),
         _gauge('السرعة (km/h)', '$_speed', Colors.greenAccent),
-        _gauge('حرارة المحرك (°C)', '$_temp', _temp > 102 ? Colors.redAccent : Colors.orangeAccent),
+        _gauge('حرارة المحرك (°C)', '$_temp',
+            _temp > 102 ? Colors.redAccent : Colors.orangeAccent),
         _gauge('فولتية البطارية', _volt, Colors.amberAccent),
       ],
     );
 
     return Scaffold(
+      backgroundColor: _hudMode ? Colors.black : const Color(0xFF0F172A),
       appBar: AppBar(
-        title: const Text('العدادات الحية'),
+        backgroundColor: _hudMode ? Colors.black : null,
+        title: Text(_hudMode ? 'وضع HUD Pro (ليلي)' : 'العدادات الحية'),
         actions: [
           IconButton(
             icon: Icon(_hudMode ? Icons.flip_to_front : Icons.flip),
-            tooltip: 'وضع الانعكاس HUD',
+            tooltip: 'تبديل وضع HUD Pro',
             onPressed: () => setState(() => _hudMode = !_hudMode),
           ),
         ],
@@ -92,7 +113,11 @@ class _LiveDashboardScreenState extends State<LiveDashboardScreen> {
         children: [
           Expanded(
             child: _hudMode
-                ? Transform(alignment: Alignment.center, transform: Matrix4.rotationY(3.14159), child: grid)
+                ? Transform(
+                    alignment: Alignment.center,
+                    transform: Matrix4.rotationY(3.14159),
+                    child: grid,
+                  )
                 : grid,
           ),
           Padding(
