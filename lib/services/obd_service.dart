@@ -435,6 +435,33 @@ class ObdService {
     return 0.0;
   }
 
+  /// ميزة 7: كاشف التقطيع لكل سلندر (Mode $06)
+  Future> readMisfireCounters() async {
+    if (demoMode) {
+      return {
+        "سلندر 1": 0,
+        "سلندر 2": 14,
+        "سلندر 3": 2,
+        "سلندر 4": 0,
+      };
+    }
+    final Map<String, int> counts = {};
+    // MID 0xA2 إلى 0xA5 (السلندرات 1..4 في أغلب سيارات OBD-II القياسية)
+    const mids = ["A2", "A3", "A4", "A5", "A6", "A7"];
+    for (int i = 0; i < mids.length; i++) {
+      final raw = await sendCommand("06${mids[i]}", timeoutMs: 2500);
+      final clean = raw.replaceAll(RegExp(r"[^0-9A-Fa-f]"), "");
+      if (clean.contains("46${mids[i]}")) {
+        final idx = clean.indexOf("46${mids[i]}") + 4;
+        if (clean.length >= idx + 6) {
+          final val = int.parse(clean.substring(idx + 2, idx + 6), radix: 16);
+          counts["سلندر ${i + 1}"] = val;
+        }
+      }
+    }
+    return counts;
+  }
+
   List<DtcCode> _parseDtcs(String raw) {
     final clean = raw.replaceAll(RegExp(r'[^0-9A-Fa-f]'), '');
     if (clean.isEmpty ||

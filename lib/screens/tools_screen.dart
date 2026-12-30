@@ -1,3 +1,4 @@
+import 'batch3_pages.dart';
 import '../models/dtc_code.dart';
 import 'o2_fuel_pages.dart';
 import '../services/report_service.dart';
@@ -155,6 +156,35 @@ class _ToolsScreenState extends State<ToolsScreen> {
             leading: const Icon(Icons.qr_code, color: Colors.white70),
             title: const Text('قراءة رقم الشاصي (VIN)'),
             trailing: ElevatedButton(onPressed: _readVin, child: const Text('قراءة')),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.auto_awesome, color: Colors.amberAccent),
+            title: const Text('الميكانيكي الذكي (AI Mechanic)'),
+            subtitle: const Text('تحليل الأعطال عبر Gemini API'),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AiMechanicPage())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.speed, color: Colors.redAccent),
+            title: const Text('كاشف التقطيع لكل سلندر (Mode \$06)'),
+            subtitle: const Text('معرفة البلك أو الكويل الضعيف'),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MisfirePage())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.garage, color: Colors.lightBlueAccent),
+            title: const Text('كراج السيارات (Multi-Car Garage)'),
+            subtitle: const Text('حفظ ملفات السيارات ومقارنة الأعطال'),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const GaragePage())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.record_voice_over, color: Colors.greenAccent),
+            title: const Text('مراقب الحرارة الصوتي الذكي'),
+            subtitle: const Text('تنبيهات صوتية بالعربي أثناء القيادة'),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const VoiceAlertPage())),
           ),
           const Divider(),
           ListTile(

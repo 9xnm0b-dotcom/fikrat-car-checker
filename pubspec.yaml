@@ -1,7 +1,7 @@
 name: obd_arab_pro
 description: فكرت كار جيكر - تطبيق عربي شامل لفحص وقراءة عقول السيارات
 publish_to: 'none'
-version: 1.3.0+4
+version: 1.4.0+5
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -22,6 +22,7 @@ dependencies:
   printing: ^5.12.0
   path_provider: ^2.1.3
   share_plus: ^9.0.0
+  flutter_tts: ^4.0.2
 
 dev_dependencies:
   flutter_test:
