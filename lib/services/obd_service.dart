@@ -168,7 +168,7 @@ class ObdService {
     isBleMode = false;
     isWifiMode = true;
 
-    final targets = >[
+    final List targets = [
       if (host != null && port != null) {'host': host, 'port': port},
       {'host': '192.168.0.10', 'port': 35000},
       {'host': '192.168.1.10', 'port': 35000},
