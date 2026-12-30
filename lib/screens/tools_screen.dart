@@ -1,3 +1,5 @@
+import 'o2_fuel_pages.dart';
+import '../services/report_service.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -152,6 +154,45 @@ class _ToolsScreenState extends State<ToolsScreen> {
             leading: const Icon(Icons.qr_code, color: Colors.white70),
             title: const Text('قراءة رقم الشاصي (VIN)'),
             trailing: ElevatedButton(onPressed: _readVin, child: const Text('قراءة')),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.show_chart, color: Colors.greenAccent),
+            title: const Text('فحص دبة التلوث وحساسات O2'),
+            subtitle: const Text('رسم بياني حي للحساس الأمامي والخلفي'),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const O2GraphPage())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.local_gas_station, color: Colors.amberAccent),
+            title: const Text('استهلاك الوقود وتكلفة الرحلة'),
+            subtitle: const Text('حساب لحظي بالدينار واللترات'),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FuelTripPage())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.analytics, color: Colors.cyanAccent),
+            title: const Text('الصندوق الأسود (تسجيل CSV)'),
+            subtitle: const Text('تسجيل قراءات السيارة ومشاركتها'),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DataLoggerPage())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.picture_as_pdf, color: Colors.redAccent),
+            title: const Text('تصدير تقرير فحص PDF عربي'),
+            subtitle: const Text('تقرير جاهز للإرسال للواتساب والتيليغرام'),
+            trailing: ElevatedButton(
+              onPressed: () async {
+                final vin = _obd.isConnected ? await _obd.readVin() : "غير متصل";
+                final codes = _obd.isConnected ? await _obd.readEngineDtcs() : [];
+                await ReportService.exportPdfReport(
+                  vin: vin,
+                  codes: codes,
+                  summary: _obd.analyzeRootCause(codes),
+                );
+              },
+              child: const Text('تصدير'),
+            ),
           ),
           const Divider(),
           ListTile(

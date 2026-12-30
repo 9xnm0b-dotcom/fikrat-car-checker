@@ -402,6 +402,39 @@ class ObdService {
     return await sendCommand('0902', timeoutMs: 3000);
   }
 
+  /// ميزة 8: قراءة فولتية حساس الأوكسجين (0114 أمامي، 0115 خلفي)
+  Future<double> readO2Voltage(String pid) async {
+    if (demoMode) {
+      return pid == "0114"
+          ? 0.1 + (_rng.nextDouble() * 0.8)
+          : 0.42 + (_rng.nextDouble() * 0.08);
+    }
+    final clean = (await sendCommand(pid)).replaceAll(RegExp(r"[^0-9A-Fa-f]"), "");
+    final header = "41${pid.substring(2)}";
+    if (clean.contains(header)) {
+      final idx = clean.indexOf(header) + 4;
+      if (clean.length >= idx + 2) {
+        return int.parse(clean.substring(idx, idx + 2), radix: 16) / 200.0;
+      }
+    }
+    return 0.0;
+  }
+
+  /// ميزة 9: قراءة تدفق الهواء MAF (جرام/ثانية) لحساب صرفية البنزين
+  Future<double> readMaf() async {
+    if (demoMode) return 3.5 + (_rng.nextDouble() * 14.0);
+    final clean = (await sendCommand("0110")).replaceAll(RegExp(r"[^0-9A-Fa-f]"), "");
+    if (clean.contains("4110")) {
+      final idx = clean.indexOf("4110") + 4;
+      if (clean.length >= idx + 4) {
+        final a = int.parse(clean.substring(idx, idx + 2), radix: 16);
+        final b = int.parse(clean.substring(idx + 2, idx + 4), radix: 16);
+        return ((a * 256) + b) / 100.0;
+      }
+    }
+    return 0.0;
+  }
+
   List<DtcCode> _parseDtcs(String raw) {
     final clean = raw.replaceAll(RegExp(r'[^0-9A-Fa-f]'), '');
     if (clean.isEmpty ||
