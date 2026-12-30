@@ -1,0 +1,38 @@
+[
+  {
+    "id": "generic",
+    "name": "فحص عام (جميع السيارات - OBD2)",
+    "modules": [
+      {"name": "عقل المحرك (ECU)", "header": "7E0", "cmd": "03"}
+    ]
+  },
+  {
+    "id": "toyota",
+    "name": "تويوتا / لكزس (Toyota / Lexus)",
+    "modules": [
+      {"name": "عقل المحرك (ECU)", "header": "7E0", "cmd": "03"},
+      {"name": "عقل الكير (TCM)", "header": "7E1", "cmd": "03"},
+      {"name": "نظام الفرامل (ABS)", "header": "7B0", "cmd": "1902AF"},
+      {"name": "الوسائد الهوائية (Airbag)", "header": "780", "cmd": "1902AF"}
+    ]
+  },
+  {
+    "id": "hyundai_kia",
+    "name": "هيونداي / كيا (Hyundai / Kia)",
+    "modules": [
+      {"name": "عقل المحرك (ECU)", "header": "7E0", "cmd": "03"},
+      {"name": "عقل الكير (TCM)", "header": "7E1", "cmd": "03"},
+      {"name": "نظام الفرامل (ABS/ESP)", "header": "7D1", "cmd": "1902AF"},
+      {"name": "الوسائد الهوائية (Airbag)", "header": "7D2", "cmd": "1902AF"}
+    ]
+  },
+  {
+    "id": "ford",
+    "name": "فورد (Ford)",
+    "modules": [
+      {"name": "عقل المحرك (PCM)", "header": "7E0", "cmd": "03"},
+      {"name": "نظام الفرامل (ABS)", "header": "760", "cmd": "1902AF"},
+      {"name": "نظام الهيكل (BCM)", "header": "726", "cmd": "1902AF"}
+    ]
+  }
+]
