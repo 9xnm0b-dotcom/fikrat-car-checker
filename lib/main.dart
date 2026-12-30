@@ -4,6 +4,8 @@ import 'screens/home_screen.dart';
 import 'screens/live_dashboard_screen.dart';
 import 'screens/modules_screen.dart';
 import 'screens/tools_screen.dart';
+import 'services/obd_service.dart';
+import 'services/ota_service.dart';
 
 void main() {
   runApp(const ObdArabProApp());
@@ -53,6 +55,36 @@ class _MainShellState extends State<MainShell> {
     ModulesScreen(),
     ToolsScreen(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _autoOtaCheck();
+  }
+
+  Future<void> _autoOtaCheck() async {
+    await ObdService().refreshDatabaseFromOta();
+    final update = await OtaService.checkAppUpdate();
+    if (update != null && mounted) {
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('تحديث هوائي جديد (${update.version})'),
+          content: Text(update.notes),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('لاحقاً'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('موافق'),
+            ),
+          ],
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
