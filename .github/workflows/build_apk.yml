@@ -55,7 +55,7 @@ jobs:
                       if (p.android.namespace == null) {
                           p.android.namespace p.group
                       }
-                      if (p.name == "flutter_bluetooth_serial") {
+                      if (p.name != "app") {
                           p.android.compileSdkVersion 34
                       }
                   }
