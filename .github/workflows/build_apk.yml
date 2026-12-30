@@ -51,8 +51,13 @@ jobs:
 
           subprojects {
               def applyNs = { p ->
-                  if (p.hasProperty("android") && p.android.namespace == null) {
-                      p.android.namespace p.group
+                  if (p.hasProperty("android")) {
+                      if (p.android.namespace == null) {
+                          p.android.namespace p.group
+                      }
+                      if (p.name == "flutter_bluetooth_serial") {
+                          p.android.compileSdkVersion 34
+                      }
                   }
               }
               if (project.state.executed) {
