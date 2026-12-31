@@ -20,6 +20,7 @@ class _AirFuelPageState extends State<AirFuelPage> {
   double _ltft = 0;
   double _totalTrim = 0;
   double _afr = 14.7;
+  double _timing = 0.0;
 
   @override
   void dispose() {
@@ -161,7 +162,22 @@ class _AirFuelPageState extends State<AirFuelPage> {
                   dangerStart: 10,
                 ),
               ),
-            ],
+                      ),
+
+          const SizedBox(height: 12),
+          Center(
+            child: RadialGauge(
+              title: "توقيت الشرارة (Timing)",
+              value: _timing,
+              min: -10,
+              max: 50,
+              unit: "°BTDC",
+              activeColor: Colors.amberAccent,
+              dangerStart: 42,
+              size: 155,
+            ),
+          ),
+        ],
           ),
           const SizedBox(height: 18),
 

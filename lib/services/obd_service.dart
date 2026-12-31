@@ -500,13 +500,30 @@ class ObdService {
     final ltft = await readFuelTrim("0107");
     final totalTrim = stft + ltft;
     final afr = 14.7 * (1.0 + (totalTrim / 100.0));
+    final timing = await readTimingAdvance();
     return {
       "maf": maf,
       "stft": stft,
       "ltft": ltft,
       "totalTrim": totalTrim,
       "afr": afr,
+      "timing": timing,
     };
+  }
+
+
+  Future<double> readTimingAdvance() async {
+    if (demoMode) return 12.5;
+    final raw = await sendCommand("010E", timeoutMs: 450);
+    final clean = raw.replaceAll(RegExp(r"[^0-9A-Fa-f]"), "");
+    if (clean.contains("410E")) {
+      final idx = clean.indexOf("410E") + 4;
+      if (clean.length >= idx + 2) {
+        final a = int.parse(clean.substring(idx, idx + 2), radix: 16);
+        return (a / 2.0) - 64.0;
+      }
+    }
+    return 0.0;
   }
 
 }
