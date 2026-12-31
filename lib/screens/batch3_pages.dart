@@ -239,7 +239,7 @@ class GaragePage extends StatefulWidget {
 class _GaragePageState extends State<GaragePage> {
   final ObdService _obd = ObdService();
   final _nameCtrl = TextEditingController();
-  List> _cars = [];
+  List _cars = [];
 
   @override
   void initState() {
@@ -251,7 +251,7 @@ class _GaragePageState extends State<GaragePage> {
     final p = await SharedPreferences.getInstance();
     final raw = p.getString('garage_cars');
     if (raw != null) {
-      setState(() => _cars = List>.from(json.decode(raw)));
+      setState(() => _cars = List.from(json.decode(raw)));
     }
   }
 

@@ -436,7 +436,7 @@ class ObdService {
   }
 
   /// ميزة 7: كاشف التقطيع لكل سلندر (Mode $06)
-  Future> readMisfireCounters() async {
+  Future readMisfireCounters() async {
     if (demoMode) {
       return {
         "سلندر 1": 0,
