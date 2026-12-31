@@ -45,6 +45,7 @@ class ObdService {
   bool isWifiMode = false;
   final bool
 
+  final bool demoMode = false;
   bool get isConnected =>
       demoMode ||
       (_classicConn != null && _classicConn!.isConnected) ||
