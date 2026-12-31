@@ -1,3 +1,4 @@
+import 'all_modules_page.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'air_fuel_page.dart';
@@ -429,6 +430,13 @@ class _MainShellState extends State<MainShell> {
       mainAxisSpacing: 12,
       childAspectRatio: 1.0,
       children: [
+        _gridCard(
+          title: 'جميع العقول (8 أنظمة)',
+          subtitle: 'المحرك، الجير، ABS، SRS، BCM، AC، العدادات، الستيرن',
+          icon: Icons.memory,
+          color: Colors.deepPurpleAccent,
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AllModulesPage())),
+        ),
         _gridCard(
           title: 'الهواء والخليط (AFR)',
           subtitle: 'MAF + البخاخات + نوع الخليط',
