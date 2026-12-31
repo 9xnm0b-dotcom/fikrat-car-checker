@@ -8,6 +8,7 @@ class RadialGauge extends StatelessWidget {
   final double max;
   final String unit;
   final Color color;
+  final double? dangerStart;
   final double size;
 
   const RadialGauge({
@@ -19,6 +20,7 @@ class RadialGauge extends StatelessWidget {
     required this.unit,
     Color? color,
     Color? activeColor,
+    this.dangerStart,
     this.size = 155,
   }) : color = activeColor ?? color ?? Colors.cyanAccent;
 
@@ -49,10 +51,13 @@ class RadialGauge extends StatelessWidget {
         curve: Curves.easeOutCubic,
         builder: (context, animatedValue, _) {
           final progress = ((animatedValue - min) / (max - min)).clamp(0.0, 1.0);
+          final isDanger = dangerStart != null && animatedValue >= dangerStart!;
+          final displayColor = isDanger ? Colors.redAccent : color;
+
           return CustomPaint(
             painter: _GaugePainter(
               progress: progress,
-              color: color,
+              color: displayColor,
               trackColor: isDark ? Colors.white12 : Colors.black12,
             ),
             child: Center(
@@ -74,7 +79,7 @@ class RadialGauge extends StatelessWidget {
                     style: TextStyle(
                       fontSize: size * 0.08,
                       fontWeight: FontWeight.w600,
-                      color: color,
+                      color: displayColor,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -102,8 +107,7 @@ class _GaugePainter extends CustomPainter {
 
   _GaugePainter({
     required this.progress,
-    Color? color,
-    Color? activeColor,
+    required this.color,
     required this.trackColor,
   });
 
@@ -142,7 +146,6 @@ class _GaugePainter extends CustomPainter {
       activePaint,
     );
 
-    // مؤشر ميكانيكي صغير عند طرف القراءة
     final needleAngle = startAngle + (sweepAngle * progress);
     final dotX = center.dx + radius * math.cos(needleAngle);
     final dotY = center.dy + radius * math.sin(needleAngle);
