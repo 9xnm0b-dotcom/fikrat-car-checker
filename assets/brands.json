@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "3.0.0",
   "special_profiles": [
     {
       "id": "toyota_hilux_2014_dlx",
@@ -9,6 +9,19 @@
       "protocol": "ISO 15765-4 CAN (11-bit 500kbps)",
       "obd_location": "أسفل المقود مباشرة فوق دعسة الكلتش/البريك بجهة اليسار",
       "notes": "فحص مباشر وسريع عبر ELM327 v1.5، يدعم قراءات المحرك و STFT/LTFT وحساس O2.",
+      "reference_values": {
+        "idle_rpm": "650 - 750 RPM",
+        "coolant_temp": "82 - 95 °C",
+        "battery_running": "13.6 - 14.4 V",
+        "maf_idle": "2.5 - 4.0 g/s",
+        "stft_ltft": "-10% إلى +10%"
+      },
+      "maintenance": {
+        "engine_oil": "كل 5,000 - 10,000 كم (5W-30)",
+        "spark_plugs": "كل 40,000 كم (عادية) / 100,000 كم (إيريديوم)",
+        "air_filter": "كل 20,000 كم",
+        "gear_oil": "كل 40,000 - 60,000 كم"
+      },
       "common_codes": ["P0171", "P0420", "P0300", "P0135", "P0505"]
     },
     {
@@ -19,6 +32,19 @@
       "protocol": "ISO 15765-4 CAN (11-bit 500kbps)",
       "obd_location": "أسفل لوحة القيادة جهة السائق فوق دعسة البريك",
       "notes": "محرك حقن مباشر GDI: راقب ضغط الوقود العالي (HPFP) وتصحيح البخاخات STFT/LTFT.",
+      "reference_values": {
+        "idle_rpm": "650 - 750 RPM",
+        "coolant_temp": "85 - 98 °C",
+        "battery_running": "13.8 - 14.5 V",
+        "maf_idle": "2.0 - 3.5 g/s",
+        "stft_ltft": "-10% إلى +10%"
+      },
+      "maintenance": {
+        "engine_oil": "كل 5,000 - 7,500 كم (5W-20 أو 5W-30 تخليقي)",
+        "spark_plugs": "كل 60,000 - 80,000 كم (إيريديوم)",
+        "air_filter": "كل 15,000 - 20,000 كم",
+        "gear_oil": "كل 60,000 كم (SP-IV)"
+      },
       "common_codes": ["P0087", "P0088", "P0300", "P0301", "P0302", "P0303", "P0304", "P0420", "P2191", "P1326"]
     }
   ],
