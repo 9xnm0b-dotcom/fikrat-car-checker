@@ -13,7 +13,7 @@ class _AllModulesPageState extends State<AllModulesPage> {
   bool _scanning = false;
   String _currentScanning = '';
 
-  final List> _modules = [
+  final List _modules = [
     {
       'id': 'ecm',
       'name': 'عقل المحرك (ECM / PCM)',
