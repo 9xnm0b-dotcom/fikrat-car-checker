@@ -35,7 +35,7 @@ class _AirFuelPageState extends State<AirFuelPage> {
     }
     if (!_obd.isConnected) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('اتصل بالسيارة أو فعّل وضع المحاكاة أولاً')),
+        const SnackBar(content: Text('اتصل بوصلة الفحص OBD-II أولاً')),
       );
       return;
     }

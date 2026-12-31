@@ -43,7 +43,7 @@ class ObdService {
 
   bool isBleMode = false;
   bool isWifiMode = false;
-  bool demoMode = false;
+  final bool
 
   bool get isConnected =>
       demoMode ||
@@ -97,7 +97,6 @@ class ObdService {
   // --- الاتصال عبر Bluetooth Classic ---
   Future<bool> connect(classic.BluetoothDevice device) async {
     await disconnect();
-    demoMode = false;
     isBleMode = false;
     isWifiMode = false;
     try {
@@ -121,7 +120,6 @@ class ObdService {
   // --- الاتصال عبر Bluetooth BLE (4.0 / 5.0) ---
   Future<bool> connectBle(ble.BluetoothDevice device) async {
     await disconnect();
-    demoMode = false;
     isBleMode = true;
     isWifiMode = false;
     try {
@@ -164,7 +162,6 @@ class ObdService {
   // --- الاتصال عبر Wi-Fi (TCP/IP) ---
   Future<bool> connectWifi({String? host, int? port}) async {
     await disconnect();
-    demoMode = false;
     isBleMode = false;
     isWifiMode = true;
 
@@ -226,12 +223,10 @@ class ObdService {
   }
 
   void enableDemoMode() {
-    demoMode = true;
     connectedDeviceName = 'محاكي فكرت (Demo Mode)';
   }
 
   Future<void> disconnect() async {
-    demoMode = false;
     isBleMode = false;
     isWifiMode = false;
 
@@ -487,7 +482,7 @@ class ObdService {
     if (demoMode) {
       return pid == "0106" ? 1.5 : -0.8;
     }
-    final raw = await sendCommand(pid, timeoutMs: 2000);
+    final raw = await sendCommand(pid, timeoutMs: 550);
     final clean = raw.replaceAll(RegExp(r"[^0-9A-Fa-f]"), "");
     final header = "41${pid.substring(2)}";
     if (clean.contains(header)) {

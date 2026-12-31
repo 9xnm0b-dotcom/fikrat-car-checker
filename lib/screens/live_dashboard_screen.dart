@@ -25,7 +25,7 @@ class _LiveDashboardScreenState extends State<LiveDashboardScreen> {
     }
     if (!_obd.isConnected) return;
     setState(() => _running = true);
-    _timer = Timer.periodic(const Duration(milliseconds: 800), (_) async {
+    _timer = Timer.periodic(const Duration(milliseconds: 180), (_) async {
       final r = await _obd.readRpm();
       final s = await _obd.readSpeed();
       final t = await _obd.readCoolantTemp();

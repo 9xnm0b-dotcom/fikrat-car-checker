@@ -85,7 +85,7 @@ class _AllModulesPageState extends State<AllModulesPage> {
   Future<void> _scanAllModules() async {
     if (!_obd.isConnected) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('اتصل بالسيارة أو فعّل وضع المحاكاة أولاً')),
+        const SnackBar(content: Text('اتصل بوصلة الفحص OBD-II أولاً')),
       );
       return;
     }

@@ -26,7 +26,7 @@ class _O2GraphPageState extends State<O2GraphPage> {
       return;
     }
     setState(() => _running = true);
-    _timer = Timer.periodic(const Duration(milliseconds: 500), (_) async {
+    _timer = Timer.periodic(const Duration(milliseconds: 140), (_) async {
       final v1 = await _obd.readO2Voltage('0114');
       final v2 = await _obd.readO2Voltage('0115');
       if (!mounted) return;
@@ -111,7 +111,7 @@ class _FuelTripPageState extends State<FuelTripPage> {
       return;
     }
     setState(() => _running = true);
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) async {
+    _timer = Timer.periodic(const Duration(milliseconds: 220), (_) async {
       final maf = await _obd.readMaf();
       // معادلة تقريبية للبنزين (AFR 14.7 وكثافة 745g/L)
       final litersPerSec = maf / (14.7 * 745.0);
@@ -188,7 +188,7 @@ class _DataLoggerPageState extends State<DataLoggerPage> {
       return;
     }
     setState(() => _recording = true);
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) async {
+    _timer = Timer.periodic(const Duration(milliseconds: 220), (_) async {
       final rpm = await _obd.readRpm();
       final spd = await _obd.readSpeed();
       final tmp = await _obd.readCoolantTemp();

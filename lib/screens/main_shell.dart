@@ -90,7 +90,7 @@ class _MainShellState extends State<MainShell> {
     }
     if (!_obd.isConnected) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('اتصل بالسيارة أو فعّل وضع المحاكاة أولاً')),
+        const SnackBar(content: Text('اتصل بوصلة الفحص OBD-II أولاً')),
       );
       return;
     }
@@ -112,7 +112,6 @@ class _MainShellState extends State<MainShell> {
   }
 
   void _enableDemo() {
-    _obd.demoMode = true;
     setState(() {});
     if (!_liveRunning) _toggleLive();
     ScaffoldMessenger.of(context).showSnackBar(
