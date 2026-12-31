@@ -307,7 +307,7 @@ class _GaragePageState extends State<GaragePage> {
                       itemCount: _cars.length,
                       itemBuilder: (_, i) {
                         final c = _cars[i];
-                        final codes = List<String>.from(c['codes'] ?? []);
+                        final List codes = (c['codes'] as List?) ?? [];
                         return Card(
                           child: ListTile(
                             title: Text(c['name'] ?? ''),
