@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-class RadialGaugeWidget extends StatelessWidget {
+class RadialGauge extends StatelessWidget {
   final String title;
   final double value;
   final double min;
@@ -10,7 +10,7 @@ class RadialGaugeWidget extends StatelessWidget {
   final Color color;
   final double size;
 
-  const RadialGaugeWidget({
+  const RadialGauge({
     super.key,
     required this.title,
     required this.value,

@@ -43,8 +43,6 @@ class ObdService {
 
   bool isBleMode = false;
   bool isWifiMode = false;
-  final bool
-
   final bool demoMode = false;
   bool get isConnected =>
       demoMode ||
