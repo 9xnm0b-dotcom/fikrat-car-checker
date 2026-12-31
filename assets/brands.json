@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "special_profiles": [
     {
       "id": "toyota_hilux_2014_dlx",
@@ -22,7 +22,18 @@
         "air_filter": "كل 20,000 كم",
         "gear_oil": "كل 40,000 - 60,000 كم"
       },
-      "common_codes": ["P0171", "P0420", "P0300", "P0135", "P0505"]
+      "common_codes": [
+        "P0171",
+        "P0420",
+        "P0300",
+        "P0135",
+        "P0505"
+      ],
+      "known_issues": [
+        "اتساخ بوابة الهواء (Throttle Body) يسبب تذبذب الـ RPM (P0505).",
+        "اتساخ حساس MAF أو تلف خراطيم الهواء يسبب خليط فقير (P0171).",
+        "ضعف سخان حساس الأوكسجين الأمامي بعد ممشى عالي (P0135)."
+      ]
     },
     {
       "id": "kia_sorento_2015_gdi_us",
@@ -45,25 +56,311 @@
         "air_filter": "كل 15,000 - 20,000 كم",
         "gear_oil": "كل 60,000 كم (SP-IV)"
       },
-      "common_codes": ["P0087", "P0088", "P0300", "P0301", "P0302", "P0303", "P0304", "P0420", "P2191", "P1326"]
+      "common_codes": [
+        "P0087",
+        "P0088",
+        "P0300",
+        "P0301",
+        "P0302",
+        "P0303",
+        "P0304",
+        "P0420",
+        "P2191",
+        "P1326"
+      ],
+      "known_issues": [
+        "حساسية مضخة الضغط العالي (HPFP) وتسبب P0087 أو P2191 تحت الحمل.",
+        "تراكم الكربون على الصمامات بسبب نظام الحقن المباشر GDI.",
+        "مراقبة كود P1326 الخاص بحساس الطرق (Knock Sensor) في محركات Theta II."
+      ]
     }
   ],
   "brands": [
-    {"name": "Toyota / Lexus", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل المقود جهة اليسار", "models": ["Hilux", "Camry", "Corolla", "Land Cruiser", "Prado", "RAV4", "Avalon", "Yaris", "ES", "RX", "LX"]},
-    {"name": "Kia", "protocol": "CAN / KWP2000", "obd_location": "أسفل الداشبورد فوق دعسة البريك", "models": ["Sorento", "Sportage", "Optima / K5", "Forte / Cerato", "Rio", "Carnival", "Soul", "Seltos", "Telluride"]},
-    {"name": "Hyundai / Genesis", "protocol": "CAN / KWP2000", "obd_location": "أسفل الداشبورد جهة السائق", "models": ["Elantra", "Sonata", "Tucson", "Santa Fe", "Accent", "Azera", "Palisade", "Veloster"]},
-    {"name": "Nissan / Infiniti", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل المقود بجهة اليسار خلف الغطاء", "models": ["Altima", "Sentra", "Maxima", "Patrol", "Pathfinder", "Rogue / X-Trail", "Sunny", "Frontier", "QX80"]},
-    {"name": "Chevrolet / GMC / Cadillac", "protocol": "CAN / VPW", "obd_location": "أسفل المقود يسار عمود الستيرن", "models": ["Tahoe", "Suburban", "Silverado", "Camaro", "Malibu", "Impala", "Cruze", "Yukon", "Sierra", "Escalade"]},
-    {"name": "Dodge / Chrysler / Jeep / RAM", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل الداشبورد فوق دعسة البريك", "models": ["Charger", "Challenger", "Durango", "Chrysler 300", "Grand Cherokee", "Wrangler", "RAM 1500"]},
-    {"name": "Ford / Lincoln", "protocol": "CAN / PWM", "obd_location": "أسفل المقود قرب مقبض فتح الغطاء", "models": ["F-150", "Mustang", "Explorer", "Edge", "Fusion", "Taurus", "Expedition", "Focus", "Navigator"]},
-    {"name": "Honda / Acura", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل الداشبورد جهة السائق قرب الكونسول", "models": ["Accord", "Civic", "CR-V", "Pilot", "Odyssey", "HR-V"]},
-    {"name": "Mazda", "protocol": "CAN", "obd_location": "أسفل المقود جهة اليسار", "models": ["Mazda 3", "Mazda 6", "CX-5", "CX-9", "CX-30"]},
-    {"name": "Mitsubishi", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل الداشبورد فوق الدعسات", "models": ["Pajero", "Lancer", "Outlander", "L200", "ASX", "Montero Sport"]},
-    {"name": "Mercedes-Benz", "protocol": "CAN / KWP2000", "obd_location": "أسفل المقود خلف غطاء بلاستيكي صغير", "models": ["C-Class", "E-Class", "S-Class", "GLE", "GLC", "G-Class", "A-Class"]},
-    {"name": "BMW / MINI", "protocol": "CAN / K-Line", "obd_location": "أسفل الداشبورد أقصى اليسار قرب مسند القدم", "models": ["3 Series", "5 Series", "7 Series", "X5", "X6", "X3"]},
-    {"name": "Volkswagen / Audi / Porsche", "protocol": "CAN / KWP2000", "obd_location": "أسفل المقود قرب مقبض الكبوت", "models": ["Passat", "Jetta", "Golf", "Tiguan", "Touareg", "A4", "A6", "Q5", "Q7", "Cayenne"]},
-    {"name": "Suzuki", "protocol": "CAN / KWP2000", "obd_location": "أسفل الداشبورد جهة السائق", "models": ["Swift", "Vitara", "Jimny", "Dzire", "Ertiga"]},
-    {"name": "Renault / Peugeot / Citroen", "protocol": "CAN / ISO 9141-2", "obd_location": "خلف غطاء علبة الفيوزات أو أسفل الكونسول الوسطي", "models": ["Logan", "Duster", "Megane", "301", "3008", "508"]},
-    {"name": "Chinese Brands (MG / Chery / Geely / Haval / BYD)", "protocol": "CAN", "obd_location": "أسفل المقود جهة السائق", "models": ["MG5", "MG6", "MG RX5", "Tiggo 7", "Tiggo 8", "Coolray", "Emgrand", "Haval H6", "Jolion", "BYD"]}
-  ]
+    {
+      "name": "Toyota / Lexus",
+      "protocol": "CAN / ISO 9141-2",
+      "obd_location": "أسفل المقود جهة اليسار",
+      "models": [
+        "Hilux",
+        "Camry",
+        "Corolla",
+        "Land Cruiser",
+        "Prado",
+        "RAV4",
+        "Avalon",
+        "Yaris",
+        "ES",
+        "RX",
+        "LX"
+      ]
+    },
+    {
+      "name": "Kia",
+      "protocol": "CAN / KWP2000",
+      "obd_location": "أسفل الداشبورد فوق دعسة البريك",
+      "models": [
+        "Sorento",
+        "Sportage",
+        "Optima / K5",
+        "Forte / Cerato",
+        "Rio",
+        "Carnival",
+        "Soul",
+        "Seltos",
+        "Telluride"
+      ]
+    },
+    {
+      "name": "Hyundai / Genesis",
+      "protocol": "CAN / KWP2000",
+      "obd_location": "أسفل الداشبورد جهة السائق",
+      "models": [
+        "Elantra",
+        "Sonata",
+        "Tucson",
+        "Santa Fe",
+        "Accent",
+        "Azera",
+        "Palisade",
+        "Veloster"
+      ]
+    },
+    {
+      "name": "Nissan / Infiniti",
+      "protocol": "CAN / ISO 9141-2",
+      "obd_location": "أسفل المقود بجهة اليسار خلف الغطاء",
+      "models": [
+        "Altima",
+        "Sentra",
+        "Maxima",
+        "Patrol",
+        "Pathfinder",
+        "Rogue / X-Trail",
+        "Sunny",
+        "Frontier",
+        "QX80"
+      ]
+    },
+    {
+      "name": "Chevrolet / GMC / Cadillac",
+      "protocol": "CAN / VPW",
+      "obd_location": "أسفل المقود يسار عمود الستيرن",
+      "models": [
+        "Tahoe",
+        "Suburban",
+        "Silverado",
+        "Camaro",
+        "Malibu",
+        "Impala",
+        "Cruze",
+        "Yukon",
+        "Sierra",
+        "Escalade"
+      ]
+    },
+    {
+      "name": "Dodge / Chrysler / Jeep / RAM",
+      "protocol": "CAN / ISO 9141-2",
+      "obd_location": "أسفل الداشبورد فوق دعسة البريك",
+      "models": [
+        "Charger",
+        "Challenger",
+        "Durango",
+        "Chrysler 300",
+        "Grand Cherokee",
+        "Wrangler",
+        "RAM 1500"
+      ]
+    },
+    {
+      "name": "Ford / Lincoln",
+      "protocol": "CAN / PWM",
+      "obd_location": "أسفل المقود قرب مقبض فتح الغطاء",
+      "models": [
+        "F-150",
+        "Mustang",
+        "Explorer",
+        "Edge",
+        "Fusion",
+        "Taurus",
+        "Expedition",
+        "Focus",
+        "Navigator"
+      ]
+    },
+    {
+      "name": "Honda / Acura",
+      "protocol": "CAN / ISO 9141-2",
+      "obd_location": "أسفل الداشبورد جهة السائق قرب الكونسول",
+      "models": [
+        "Accord",
+        "Civic",
+        "CR-V",
+        "Pilot",
+        "Odyssey",
+        "HR-V"
+      ]
+    },
+    {
+      "name": "Mazda",
+      "protocol": "CAN",
+      "obd_location": "أسفل المقود جهة اليسار",
+      "models": [
+        "Mazda 3",
+        "Mazda 6",
+        "CX-5",
+        "CX-9",
+        "CX-30"
+      ]
+    },
+    {
+      "name": "Mitsubishi",
+      "protocol": "CAN / ISO 9141-2",
+      "obd_location": "أسفل الداشبورد فوق الدعسات",
+      "models": [
+        "Pajero",
+        "Lancer",
+        "Outlander",
+        "L200",
+        "ASX",
+        "Montero Sport"
+      ]
+    },
+    {
+      "name": "Mercedes-Benz",
+      "protocol": "CAN / KWP2000",
+      "obd_location": "أسفل المقود خلف غطاء بلاستيكي صغير",
+      "models": [
+        "C-Class",
+        "E-Class",
+        "S-Class",
+        "GLE",
+        "GLC",
+        "G-Class",
+        "A-Class"
+      ]
+    },
+    {
+      "name": "BMW / MINI",
+      "protocol": "CAN / K-Line",
+      "obd_location": "أسفل الداشبورد أقصى اليسار قرب مسند القدم",
+      "models": [
+        "3 Series",
+        "5 Series",
+        "7 Series",
+        "X5",
+        "X6",
+        "X3"
+      ]
+    },
+    {
+      "name": "Volkswagen / Audi / Porsche",
+      "protocol": "CAN / KWP2000",
+      "obd_location": "أسفل المقود قرب مقبض الكبوت",
+      "models": [
+        "Passat",
+        "Jetta",
+        "Golf",
+        "Tiguan",
+        "Touareg",
+        "A4",
+        "A6",
+        "Q5",
+        "Q7",
+        "Cayenne"
+      ]
+    },
+    {
+      "name": "Suzuki",
+      "protocol": "CAN / KWP2000",
+      "obd_location": "أسفل الداشبورد جهة السائق",
+      "models": [
+        "Swift",
+        "Vitara",
+        "Jimny",
+        "Dzire",
+        "Ertiga"
+      ]
+    },
+    {
+      "name": "Renault / Peugeot / Citroen",
+      "protocol": "CAN / ISO 9141-2",
+      "obd_location": "خلف غطاء علبة الفيوزات أو أسفل الكونسول الوسطي",
+      "models": [
+        "Logan",
+        "Duster",
+        "Megane",
+        "301",
+        "3008",
+        "508"
+      ]
+    },
+    {
+      "name": "Chinese Brands (MG / Chery / Geely / Haval / BYD)",
+      "protocol": "CAN",
+      "obd_location": "أسفل المقود جهة السائق",
+      "models": [
+        "MG5",
+        "MG6",
+        "MG RX5",
+        "Tiggo 7",
+        "Tiggo 8",
+        "Coolray",
+        "Emgrand",
+        "Haval H6",
+        "Jolion",
+        "BYD"
+      ]
+    }
+  ],
+  "atsh_headers": {
+    "Toyota / Lexus": {
+      "ECM": "7E0",
+      "TCM": "7E1",
+      "ABS": "7B0",
+      "SRS": "7D2",
+      "BCM": "750",
+      "HVAC": "7C4",
+      "Cluster": "7C0",
+      "EPS": "7A1"
+    },
+    "Kia / Hyundai": {
+      "ECM": "7E0",
+      "TCM": "7E1",
+      "ABS": "7D1",
+      "SRS": "7D2",
+      "BCM": "7A0",
+      "HVAC": "7B3",
+      "Cluster": "7C6",
+      "EPS": "7D4"
+    },
+    "Ford / Lincoln": {
+      "ECM": "7E0",
+      "TCM": "7E1",
+      "ABS": "760",
+      "SRS": "737",
+      "BCM": "726",
+      "HVAC": "733",
+      "Cluster": "720",
+      "EPS": "730"
+    },
+    "Chevrolet / GMC": {
+      "ECM": "7E0",
+      "TCM": "7E1",
+      "ABS": "7E2",
+      "BCM": "7E4"
+    },
+    "Dodge / Chrysler / Jeep": {
+      "ECM": "7E0",
+      "TCM": "7E1",
+      "ABS": "740",
+      "BCM": "750"
+    },
+    "Nissan / Infiniti": {
+      "ECM": "7E0",
+      "TCM": "7E1",
+      "ABS": "740",
+      "BCM": "745"
+    }
+  }
 }

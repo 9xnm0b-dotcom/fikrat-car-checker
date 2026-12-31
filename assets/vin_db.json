@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "wmi_prefixes": {
+    "JTM": "Toyota (Japan)",
+    "JTD": "Toyota (Japan)",
+    "4T1": "Toyota (USA)",
+    "5TD": "Toyota (USA)",
+    "MRO": "Toyota Hilux (Thailand)",
+    "KNA": "Kia (South Korea)",
+    "KND": "Kia (South Korea)",
+    "5XY": "Kia Sorento/Telluride (USA)",
+    "KMH": "Hyundai (South Korea)",
+    "5NP": "Hyundai (USA)",
+    "JN1": "Nissan (Japan)",
+    "1N4": "Nissan (USA)",
+    "1G1": "Chevrolet (USA)",
+    "1GN": "Chevrolet SUV (USA)",
+    "1GT": "GMC (USA)",
+    "1FA": "Ford (USA)",
+    "1FT": "Ford Truck (USA)",
+    "2C3": "Chrysler/Dodge (Canada)",
+    "1C4": "Jeep (USA)",
+    "1HG": "Honda (USA)",
+    "JHM": "Honda (Japan)",
+    "JM1": "Mazda (Japan)",
+    "WDB": "Mercedes-Benz (Germany)",
+    "WBA": "BMW (Germany)",
+    "WVW": "Volkswagen (Germany)"
+  },
+  "year_codes": {
+    "A": 2010, "B": 2011, "C": 2012, "D": 2013, "E": 2014,
+    "F": 2015, "G": 2016, "H": 2017, "J": 2018, "K": 2019,
+    "L": 2020, "M": 2021, "N": 2022, "P": 2023, "R": 2024,
+    "S": 2025, "T": 2026
+  }
+}
