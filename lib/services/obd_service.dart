@@ -436,6 +436,38 @@ class ObdService {
   }
 
   /// ميزة 7: كاشف التقطيع لكل سلندر (Mode $06)
+  Future<double> readFuelTrim(String pid) async {
+    if (demoMode) {
+      return pid == "0106" ? 1.5 : -0.8;
+    }
+    final raw = await sendCommand(pid, timeoutMs: 2000);
+    final clean = raw.replaceAll(RegExp(r"[^0-9A-Fa-f]"), "");
+    final header = "41${pid.substring(2)}";
+    if (clean.contains(header)) {
+      final idx = clean.indexOf(header) + 4;
+      if (clean.length >= idx + 2) {
+        final a = int.parse(clean.substring(idx, idx + 2), radix: 16);
+        return (a - 128) * 100.0 / 128.0;
+      }
+    }
+    return 0.0;
+  }
+
+  Future> readAirFuelMetrics() async {
+    final maf = await readMaf();
+    final stft = await readFuelTrim("0106");
+    final ltft = await readFuelTrim("0107");
+    final totalTrim = stft + ltft;
+    final afr = 14.7 * (1.0 + (totalTrim / 100.0));
+    return {
+      "maf": maf,
+      "stft": stft,
+      "ltft": ltft,
+      "totalTrim": totalTrim,
+      "afr": afr,
+    };
+  }
+
   Future> readMisfireCounters() async {
     if (demoMode) {
       return {

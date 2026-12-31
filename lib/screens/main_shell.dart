@@ -113,7 +113,6 @@ class _MainShellState extends State<MainShell> {
 
   void _enableDemo() {
     _obd.demoMode = true;
-    _obd.isConnected = true;
     setState(() {});
     if (!_liveRunning) _toggleLive();
     ScaffoldMessenger.of(context).showSnackBar(
