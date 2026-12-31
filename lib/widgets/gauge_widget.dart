@@ -17,9 +17,10 @@ class RadialGauge extends StatelessWidget {
     required this.min,
     required this.max,
     required this.unit,
-    required this.color,
+    Color? color,
+    Color? activeColor,
     this.size = 155,
-  });
+  }) : color = activeColor ?? color ?? Colors.cyanAccent;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +102,8 @@ class _GaugePainter extends CustomPainter {
 
   _GaugePainter({
     required this.progress,
-    required this.color,
+    Color? color,
+    Color? activeColor,
     required this.trackColor,
   });
 
