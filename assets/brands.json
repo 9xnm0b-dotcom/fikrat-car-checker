@@ -1,38 +1,43 @@
-[
-  {
-    "id": "generic",
-    "name": "فحص عام (جميع السيارات - OBD2)",
-    "modules": [
-      {"name": "عقل المحرك (ECU)", "header": "7E0", "cmd": "03"}
-    ]
-  },
-  {
-    "id": "toyota",
-    "name": "تويوتا / لكزس (Toyota / Lexus)",
-    "modules": [
-      {"name": "عقل المحرك (ECU)", "header": "7E0", "cmd": "03"},
-      {"name": "عقل الكير (TCM)", "header": "7E1", "cmd": "03"},
-      {"name": "نظام الفرامل (ABS)", "header": "7B0", "cmd": "1902AF"},
-      {"name": "الوسائد الهوائية (Airbag)", "header": "780", "cmd": "1902AF"}
-    ]
-  },
-  {
-    "id": "hyundai_kia",
-    "name": "هيونداي / كيا (Hyundai / Kia)",
-    "modules": [
-      {"name": "عقل المحرك (ECU)", "header": "7E0", "cmd": "03"},
-      {"name": "عقل الكير (TCM)", "header": "7E1", "cmd": "03"},
-      {"name": "نظام الفرامل (ABS/ESP)", "header": "7D1", "cmd": "1902AF"},
-      {"name": "الوسائد الهوائية (Airbag)", "header": "7D2", "cmd": "1902AF"}
-    ]
-  },
-  {
-    "id": "ford",
-    "name": "فورد (Ford)",
-    "modules": [
-      {"name": "عقل المحرك (PCM)", "header": "7E0", "cmd": "03"},
-      {"name": "نظام الفرامل (ABS)", "header": "760", "cmd": "1902AF"},
-      {"name": "نظام الهيكل (BCM)", "header": "726", "cmd": "1902AF"}
-    ]
-  }
-]
+{
+  "version": "2.0.0",
+  "special_profiles": [
+    {
+      "id": "toyota_hilux_2014_dlx",
+      "brand": "Toyota",
+      "name": "تويوتا هايلوكس 2014 DLX",
+      "engine": "2.7L 2TR-FE (4-Cylinder)",
+      "protocol": "ISO 15765-4 CAN (11-bit 500kbps)",
+      "obd_location": "أسفل المقود مباشرة فوق دعسة الكلتش/البريك بجهة اليسار",
+      "notes": "فحص مباشر وسريع عبر ELM327 v1.5، يدعم جميع قراءات المحرك و STFT/LTFT وحساس O2.",
+      "common_codes": ["P0171", "P0420", "P0300", "P0135", "P0505"]
+    },
+    {
+      "id": "kia_sorento_2015_gdi_us",
+      "brand": "Kia",
+      "name": "كيا سورينتو 2015 أربعة سلندر وارد أمريكي (GDI)",
+      "engine": "2.4L Theta II GDI",
+      "protocol": "ISO 15765-4 CAN (11-bit 500kbps)",
+      "obd_location": "أسفل لوحة القيادة جهة السائق فوق دعسة البريك",
+      "notes": "محرك حقن مباشر GDI: راقب ضغط الوقود العالي (HPFP) وتصحيح البخاخات STFT/LTFT بسبب تراكم الكربون على الصمامات.",
+      "common_codes": ["P0087", "P0088", "P0300", "P0301", "P0302", "P0303", "P0304", "P0420", "P2191", "P1326"]
+    }
+  ],
+  "brands": [
+    {"name": "Toyota / Lexus", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل المقود جهة اليسار", "models": ["Hilux", "Camry", "Corolla", "Land Cruiser", "Prado", "RAV4", "Avalon", "Yaris", "ES", "RX", "LX"]},
+    {"name": "Kia", "protocol": "CAN / KWP2000", "obd_location": "أسفل الداشبورد فوق دعسة البريك", "models": ["Sorento", "Sportage", "Optima / K5", "Forte / Cerato", "Rio", "Carnival", "Soul", "Seltos", "Telluride"]},
+    {"name": "Hyundai / Genesis", "protocol": "CAN / KWP2000", "obd_location": "أسفل الداشبورد جهة السائق", "models": ["Elantra", "Sonata", "Tucson", "Santa Fe", "Accent", "Azera", "Palisade", "Veloster"]},
+    {"name": "Nissan / Infiniti", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل المقود بجهة اليسار خلف الغطاء", "models": ["Altima", "Sentra", "Maxima", "Patrol", "Pathfinder", "Rogue / X-Trail", "Sunny", "Frontier", "QX80"]},
+    {"name": "Chevrolet / GMC / Cadillac", "protocol": "CAN / VPW", "obd_location": "أسفل المقود يسار عمود الستيرن", "models": ["Tahoe", "Suburban", "Silverado", "Camaro", "Malibu", "Impala", "Cruze", "Yukon", "Sierra", "Escalade"]},
+    {"name": "Dodge / Chrysler / Jeep / RAM", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل الداشبورد فوق دعسة البريك", "models": ["Charger", "Challenger", "Durango", "Chrysler 300", "Grand Cherokee", "Wrangler", "RAM 1500"]},
+    {"name": "Ford / Lincoln", "protocol": "CAN / PWM", "obd_location": "أسفل المقود قرب مقبض فتح الغطاء", "models": ["F-150", "Mustang", "Explorer", "Edge", "Fusion", "Taurus", "Expedition", "Focus", "Navigator"]},
+    {"name": "Honda / Acura", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل الداشبورد جهة السائق قرب الكونسول", "models": ["Accord", "Civic", "CR-V", "Pilot", "Odyssey", "HR-V"]},
+    {"name": "Mazda", "protocol": "CAN", "obd_location": "أسفل المقود جهة اليسار", "models": ["Mazda 3", "Mazda 6", "CX-5", "CX-9", "CX-30"]},
+    {"name": "Mitsubishi", "protocol": "CAN / ISO 9141-2", "obd_location": "أسفل الداشبورد فوق الدعسات", "models": ["Pajero", "Lancer", "Outlander", "L200", "ASX", "Montero Sport"]},
+    {"name": "Mercedes-Benz", "protocol": "CAN / KWP2000", "obd_location": "أسفل المقود خلف غطاء بلاستيكي صغير", "models": ["C-Class", "E-Class", "S-Class", "GLE", "GLC", "G-Class", "A-Class"]},
+    {"name": "BMW / MINI", "protocol": "CAN / K-Line", "obd_location": "أسفل الداشبورد أقصى اليسار قرب مسند القدم", "models": ["3 Series", "5 Series", "7 Series", "X5", "X6", "X3"]},
+    {"name": "Volkswagen / Audi / Porsche", "protocol": "CAN / KWP2000", "obd_location": "أسفل المقود قرب مقبض الكبوت", "models": ["Passat", "Jetta", "Golf", "Tiguan", "Touareg", "A4", "A6", "Q5", "Q7", "Cayenne"]},
+    {"name": "Suzuki", "protocol": "CAN / KWP2000", "obd_location": "أسفل الداشبورد جهة السائق", "models": ["Swift", "Vitara", "Jimny", "Dzire", "Ertiga"]},
+    {"name": "Renault / Peugeot / Citroen", "protocol": "CAN / ISO 9141-2", "obd_location": "خلف غطاء علبة الفيوزات أو أسفل الكونسول الوسطي", "models": ["Logan", "Duster", "Megane", "301", "3008", "508"]},
+    {"name": "Chinese Brands (MG / Chery / Geely / Haval / BYD)", "protocol": "CAN", "obd_location": "أسفل المقود جهة السائق", "models": ["MG5", "MG6", "MG RX5", "Tiggo 7", "Tiggo 8", "Coolray", "Emgrand", "Haval H6", "Jolion", "BYD"]}
+  ]
+}

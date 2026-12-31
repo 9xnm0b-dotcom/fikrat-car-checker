@@ -1,105 +1,66 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'screens/home_screen.dart';
-import 'screens/live_dashboard_screen.dart';
-import 'screens/modules_screen.dart';
-import 'screens/tools_screen.dart';
-import 'services/obd_service.dart';
-import 'services/ota_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'screens/main_shell.dart';
 
-void main() {
-  runApp(const ObdArabProApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  final isDark = prefs.getBool('is_dark_mode') ?? true;
+  runApp(FikratAutoDiagApp(initialDark: isDark));
 }
 
-class ObdArabProApp extends StatelessWidget {
-  const ObdArabProApp({super.key});
+class FikratAutoDiagApp extends StatefulWidget {
+  final bool initialDark;
+  const FikratAutoDiagApp({super.key, required this.initialDark});
+
+  @override
+  State<FikratAutoDiagApp> createState() => _FikratAutoDiagAppState();
+}
+
+class _FikratAutoDiagAppState extends State<FikratAutoDiagApp> {
+  late bool _isDark;
+
+  @override
+  void initState() {
+    super.initState();
+    _isDark = widget.initialDark;
+  }
+
+  Future<void> _toggleTheme() async {
+    setState(() => _isDark = !_isDark);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('is_dark_mode', _isDark);
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'فكرت كار جيكر',
+      title: 'Fikrat AutoDiag',
       debugShowCheckedModeBanner: false,
-      locale: const Locale('ar', 'IQ'),
-      supportedLocales: const [Locale('ar', 'IQ')],
+      locale: const Locale('ar'),
+      supportedLocales: const [Locale('ar'), Locale('en')],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      theme: ThemeData.dark(useMaterial3: true).copyWith(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF00B4D8),
-          brightness: Brightness.dark,
-        ),
-        scaffoldBackgroundColor: const Color(0xFF0F172A),
-        cardTheme: const CardTheme(color: Color(0xFF1E293B)),
+      themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
+      theme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.light,
+        colorSchemeSeed: const Color(0xFF0284C7),
+        scaffoldBackgroundColor: const Color(0xFFF1F5F9),
       ),
-      home: const MainShell(),
-    );
-  }
-}
-
-class MainShell extends StatefulWidget {
-  const MainShell({super.key});
-
-  @override
-  State<MainShell> createState() => _MainShellState();
-}
-
-class _MainShellState extends State<MainShell> {
-  int _index = 0;
-
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    LiveDashboardScreen(),
-    ModulesScreen(),
-    ToolsScreen(),
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    _autoOtaCheck();
-  }
-
-  Future<void> _autoOtaCheck() async {
-    await ObdService().refreshDatabaseFromOta();
-    final update = await OtaService.checkAppUpdate();
-    if (update != null && mounted) {
-      showDialog(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text('تحديث هوائي جديد (${update.version})'),
-          content: Text(update.notes),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('لاحقاً'),
-            ),
-            ElevatedButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('موافق'),
-            ),
-          ],
-        ),
-      );
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: _screens[_index],
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        backgroundColor: const Color(0xFF1E293B),
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.search), label: 'الفحص'),
-          NavigationDestination(icon: Icon(Icons.speed), label: 'العدادات'),
-          NavigationDestination(icon: Icon(Icons.memory), label: 'العقول'),
-          NavigationDestination(icon: Icon(Icons.build), label: 'أدوات'),
-        ],
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        colorSchemeSeed: const Color(0xFF38BDF8),
+        scaffoldBackgroundColor: const Color(0xFF0B1120),
+      ),
+      home: MainShell(
+        isDarkMode: _isDark,
+        onToggleTheme: _toggleTheme,
       ),
     );
   }
